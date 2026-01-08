@@ -1,0 +1,545 @@
+﻿{
+  "Scenario": "Classification",
+  "DataSource": {
+    "Version": 3,
+    "EscapeCharacter": "\"",
+    "ReadMultiLines": false,
+    "KeepDiacritics": false,
+    "KeepPunctuations": false,
+    "AllowQuoting": false,
+    "Type": "TabularFile",
+    "FilePath": "C:\\Users\\AbdulraheemOshodi\\Desktop\\Generator\\imto_model_builder_ready.csv",
+    "Delimiter": ",",
+    "DecimalMarker": ".",
+    "HasHeader": true,
+    "ColumnProperties": [
+      {
+        "ColumnName": "amount",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "amount_log",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "type_encoded",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "customer_state_encoded",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "sender_country_encoded",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "exchange_rate",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "kyc_level_encoded",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "hour",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "day_of_week",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "is_weekend",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "is_night",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "is_large_amount",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "is_international",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "risk_score",
+        "ColumnPurpose": "Feature",
+        "ColumnDataFormat": "Single",
+        "IsCategorical": false,
+        "Type": "Column",
+        "Version": 5
+      },
+      {
+        "ColumnName": "is_fraud",
+        "ColumnPurpose": "Label",
+        "ColumnDataFormat": "Boolean",
+        "IsCategorical": true,
+        "Type": "Column",
+        "Version": 5
+      }
+    ]
+  },
+  "Environment": {
+    "Type": "LocalCPU",
+    "Version": 1
+  },
+  "RunHistory": {
+    "Version": 3,
+    "Type": "Result",
+    "Trials": [
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestBinary",
+        "Score": 0.999947040725682,
+        "RuntimeInSeconds": 30.668,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e6 * e7",
+          "e0": {
+            "OutputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e6": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 24,
+            "FeatureFraction": 0.9143304,
+            "LabelColumnName": "is_fraud",
+            "FeatureColumnName": "Features"
+          },
+          "e7": {
+            "LabelColumnName": "is_fraud",
+            "ScoreColumnName": "Score"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestBinary",
+        "Score": 0.99994504226250014,
+        "RuntimeInSeconds": 19.261,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e6 * e7",
+          "e0": {
+            "OutputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e6": {
+            "NumberOfTrees": 6,
+            "NumberOfLeaves": 41,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "is_fraud",
+            "FeatureColumnName": "Features"
+          },
+          "e7": {
+            "LabelColumnName": "is_fraud",
+            "ScoreColumnName": "Score"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestBinary",
+        "Score": 0.99994404303090922,
+        "RuntimeInSeconds": 20.029,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e6 * e7",
+          "e0": {
+            "OutputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e6": {
+            "NumberOfTrees": 4,
+            "NumberOfLeaves": 64,
+            "FeatureFraction": 1.0,
+            "LabelColumnName": "is_fraud",
+            "FeatureColumnName": "Features"
+          },
+          "e7": {
+            "LabelColumnName": "is_fraud",
+            "ScoreColumnName": "Score"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestBinary",
+        "Score": 0.99990507299886389,
+        "RuntimeInSeconds": 21.97,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e6 * e7",
+          "e0": {
+            "OutputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e6": {
+            "NumberOfTrees": 11,
+            "NumberOfLeaves": 26,
+            "FeatureFraction": 0.67373437,
+            "LabelColumnName": "is_fraud",
+            "FeatureColumnName": "Features"
+          },
+          "e7": {
+            "LabelColumnName": "is_fraud",
+            "ScoreColumnName": "Score"
+          }
+        }
+      },
+      {
+        "Version": 1,
+        "Type": "Trial",
+        "TrainerName": "FastForestBinary",
+        "Score": 0.99986410450363672,
+        "RuntimeInSeconds": 22.348,
+        "Parameter": {
+          "_SCHEMA_": "e0 * e1 * e6 * e7",
+          "e0": {
+            "OutputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ]
+          },
+          "e1": {
+            "InputColumnNames": [
+              "amount",
+              "amount_log",
+              "type_encoded",
+              "customer_state_encoded",
+              "sender_country_encoded",
+              "exchange_rate",
+              "kyc_level_encoded",
+              "hour",
+              "day_of_week",
+              "is_weekend",
+              "is_night",
+              "is_large_amount",
+              "is_international",
+              "risk_score"
+            ],
+            "OutputColumnName": "Features"
+          },
+          "e6": {
+            "NumberOfTrees": 16,
+            "NumberOfLeaves": 9,
+            "FeatureFraction": 0.9370964,
+            "LabelColumnName": "is_fraud",
+            "FeatureColumnName": "Features"
+          },
+          "e7": {
+            "LabelColumnName": "is_fraud",
+            "ScoreColumnName": "Score"
+          }
+        }
+      }
+    ],
+    "Estimators": {
+      "e0": "ReplaceMissingValues",
+      "e1": "Concatenate",
+      "e2": "FastTreeBinary",
+      "e3": "LightGbmBinary",
+      "e4": "LbfgsLogisticRegressionBinary",
+      "e5": "SdcaLogisticRegressionBinary",
+      "e6": "FastForestBinary",
+      "e7": "Naive"
+    },
+    "Schema": "e0 * e1 * (e2 + e3 + e4 + e5 + e6 * e7)",
+    "MetricName": "Accuracy",
+    "ModelFilePath": "C:\\Users\\AbdulraheemOshodi\\OneDrive - Venture Garden Group\\Documents\\Source\\Oshodis_Internship_Project\\TransactionTracker.mlnet"
+  },
+  "Type": "TrainingConfig",
+  "Version": 5,
+  "TrainingOption": {
+    "Version": 2,
+    "Subsampling": false,
+    "Type": "ClassificationTrainingOption",
+    "TrainingTime": 1800,
+    "LabelColumn": "is_fraud",
+    "ValidationOption": {
+      "Version": 0,
+      "Type": "TrainValidateSplitValidationOption",
+      "SplitRatio": 0.2
+    }
+  }
+}

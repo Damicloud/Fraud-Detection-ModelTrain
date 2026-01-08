@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36408.4
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Oshodis_Internship_Project", "Oshodis_Internship_Project.csproj", "{74F1C9FB-9470-4099-90DD-86A5E843CAEF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TransactionTracker_ConsoleApp", "..\TransactionTracker_ConsoleApp\TransactionTracker_ConsoleApp.csproj", "{FAB5BE29-21FC-B7BB-F7DF-5C04CD7FA345}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{74F1C9FB-9470-4099-90DD-86A5E843CAEF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74F1C9FB-9470-4099-90DD-86A5E843CAEF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74F1C9FB-9470-4099-90DD-86A5E843CAEF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74F1C9FB-9470-4099-90DD-86A5E843CAEF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FAB5BE29-21FC-B7BB-F7DF-5C04CD7FA345}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FAB5BE29-21FC-B7BB-F7DF-5C04CD7FA345}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FAB5BE29-21FC-B7BB-F7DF-5C04CD7FA345}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FAB5BE29-21FC-B7BB-F7DF-5C04CD7FA345}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3AD87E7B-AF8E-4B3D-91B7-6D7C54719DB7}
+	EndGlobalSection
+EndGlobal
